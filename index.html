@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>امتحان شامل - مبادئ التسويق (100 سؤال)</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-midnight: #070b1a;
+      --bg-slate: #0f172a;
+      --cyan: #06b6d4;
+      --violet: #8b5cf6;
+      --rose-soft: #f472b6;
+      --emerald: #10b981;
+      --coral: #f43f5e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background: radial-gradient(circle at 20% 20%, #0f172a 0%, #070b1a 60%, #040711 100%);
+      color: #f1f5f9;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .dot-grid {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    @keyframes auroraFloat1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(40px, -30px) scale(1.12); }
+    }
+    @keyframes auroraFloat2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-50px, 35px) scale(1.15); }
+    }
+    @keyframes auroraFloat3 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(25px, 40px) scale(0.95); }
+    }
+
+    .aurora-orb-1 {
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.34), transparent 70%);
+      animation: auroraFloat1 14s ease-in-out infinite;
+    }
+    .aurora-orb-2 {
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.34), transparent 70%);
+      animation: auroraFloat2 18s ease-in-out infinite;
+    }
+    .aurora-orb-3 {
+      background: radial-gradient(circle, rgba(244, 114, 182, 0.2), transparent 70%);
+      animation: auroraFloat3 22s ease-in-out infinite;
+    }
+
+    .glass-nav {
+      background: rgba(7, 11, 26, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: 0 10px 30px -15px rgba(6, 182, 212, 0.22);
+    }
+
+    .glass-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.58), rgba(15, 23, 42, 0.76));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 1.5rem;
+      box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7), 0 0 40px rgba(6, 182, 212, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .title-aurora {
+      background: linear-gradient(90deg, #e0f2fe 0%, #22d3ee 42%, #a78bfa 80%, #f472b6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 22px rgba(6, 182, 212, 0.22));
+    }
+
+    @keyframes canvaSlideNext {
+      0% { opacity: 0; transform: perspective(1000px) translateX(-42px) rotateY(4deg) scale(0.96); filter: blur(6px); }
+      100% { opacity: 1; transform: perspective(1000px) translateX(0) rotateY(0) scale(1); filter: blur(0); }
+    }
+    @keyframes canvaSlidePrev {
+      0% { opacity: 0; transform: perspective(1000px) translateX(42px) rotateY(-4deg) scale(0.96); filter: blur(6px); }
+      100% { opacity: 1; transform: perspective(1000px) translateX(0) rotateY(0) scale(1); filter: blur(0); }
+    }
+    @keyframes fadePop {
+      0% { opacity: 0; transform: translateY(20px) scale(0.97); filter: blur(4px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+    @keyframes wrongShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    @keyframes correctPulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    @keyframes slideDownNote {
+      0% { opacity: 0; transform: translateY(-10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .anim-slide-next { animation: canvaSlideNext 0.44s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .anim-slide-prev { animation: canvaSlidePrev 0.44s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .anim-fade-pop { animation: fadePop 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .anim-shake { animation: wrongShake 0.4s ease-in-out; }
+    .anim-pulse-ok { animation: correctPulse 0.8s ease-out; }
+    .anim-note { animation: slideDownNote 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    .option-btn {
+      position: relative;
+      border-radius: 1rem;
+      transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .option-btn:not(:disabled):hover {
+      background: rgba(6, 182, 212, 0.11);
+      border-color: rgba(34, 211, 238, 0.55);
+      transform: translateX(-4px) scale(1.008);
+      box-shadow: 0 10px 25px -10px rgba(6, 182, 212, 0.35);
+    }
+    .option-btn:disabled { cursor: not-allowed; }
+    .option-btn.opt-correct {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.24), rgba(16, 185, 129, 0.08)) !important;
+      border-color: #10b981 !important;
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.26) !important;
+      color: #ecfdf5 !important;
+    }
+    .option-btn.opt-wrong {
+      background: linear-gradient(90deg, rgba(244, 63, 94, 0.24), rgba(244, 63, 94, 0.08)) !important;
+      border-color: #f43f5e !important;
+      box-shadow: 0 0 24px rgba(244, 63, 94, 0.24) !important;
+      color: #fff1f2 !important;
+    }
+    .option-btn.opt-dim { opacity: 0.48; }
+
+    .btn-aurora {
+      background: linear-gradient(135deg, #06b6d4 0%, #6366f1 55%, #8b5cf6 100%);
+      box-shadow: 0 10px 28px -8px rgba(6, 182, 212, 0.55);
+      transition: all 0.25s ease;
+      border-radius: 0.9rem;
+    }
+    .btn-aurora:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px -6px rgba(139, 92, 246, 0.65);
+      filter: brightness(1.08);
+    }
+    .btn-aurora:active { transform: translateY(0) scale(0.98); }
+
+    .gauge-ring {
+      transition: stroke-dashoffset 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #070b1a; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #06b6d4, #8b5cf6);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="relative antialiased selection:bg-cyan-500/30 selection:text-white flex flex-col">
+
+  <div class="fixed inset-0 overflow-hidden pointer-events-none -z-30" aria-hidden="true">
+    <div class="aurora-orb-1 absolute -top-28 -right-24 w-[480px] h-[480px] rounded-full blur-3xl"></div>
+    <div class="aurora-orb-2 absolute bottom-[-120px] -left-24 w-[520px] h-[520px] rounded-full blur-3xl"></div>
+    <div class="aurora-orb-3 absolute top-1/2 left-1/3 w-[340px] h-[340px] rounded-full blur-3xl"></div>
+  </div>
+  <div class="fixed inset-0 dot-grid pointer-events-none -z-20" aria-hidden="true"></div>
+
+  <div class="fixed top-0 right-0 left-0 h-[3.5px] bg-slate-900/90 z-[80]">
+    <div id="topProgressBar" class="h-full w-0 bg-gradient-to-l from-cyan-400 via-indigo-400 to-violet-500 transition-[width] duration-300 ease-out shadow-[0_0_14px_rgba(34,211,238,0.85)]"></div>
+  </div>
+
+  <header class="sticky top-0 z-50 glass-nav">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/25 to-violet-500/25 border border-cyan-400/35 flex items-center justify-center text-cyan-300 shadow-[0_0_18px_rgba(6,182,212,0.25)] shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="relative flex h-2.5 w-2.5 shrink-0">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-80"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-400"></span>
+            </span>
+            <span id="statusText" class="text-xs sm:text-sm font-bold text-white truncate">بوابة الاختبار جاهزة</span>
+          </div>
+          <p class="text-[10px] sm:text-xs text-slate-400 truncate">مبادئ التسويق — نظم معلومات الأعمال</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0 flex-wrap">
+        <div id="liveScoreWrap" class="hidden items-center gap-2 bg-slate-900/75 border border-slate-700/70 rounded-xl px-3 py-1.5 text-xs font-bold">
+          <span class="text-emerald-400 flex items-center gap-1" title="الإجابات الصحيحة">✓ <span id="liveCorrectCount" class="font-mono">0</span></span>
+          <span class="text-slate-600">|</span>
+          <span class="text-rose-400 flex items-center gap-1" title="الإجابات الخاطئة">✗ <span id="liveWrongCount" class="font-mono">0</span></span>
+        </div>
+
+        <div class="flex items-center gap-1.5 bg-slate-900/75 border border-cyan-500/30 rounded-xl px-3 py-1.5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="elapsedTimer" class="font-mono text-xs sm:text-sm font-bold text-cyan-300 tracking-wider" dir="ltr">00:00:00</span>
+        </div>
+
+        <button
+          id="openMapBtn"
+          type="button"
+          onclick="toggleMapModal(true)"
+          class="hidden items-center gap-1.5 bg-violet-500/15 hover:bg-violet-500/30 text-violet-200 border border-violet-400/40 rounded-xl px-3 py-1.5 text-xs font-bold transition-all cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-violet-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h4v4H4V6zm6 0h4v4h-4V6zm6 0h4v4h-4V6zM4 14h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4z" />
+          </svg>
+          <span>خريطة الأسئلة</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center w-full max-w-4xl mx-auto px-3 sm:px-6 py-6 sm:py-10">
+
+    <!-- شاشة البداية -->
+    <section id="startScreen" class="w-full glass-card anim-fade-pop p-6 sm:p-10 text-center">
+      <div class="inline-flex items-center gap-2 rounded-full border border-cyan-400/35 bg-cyan-500/10 px-4 py-1.5 text-xs font-bold text-cyan-200 mb-5">
+        <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+        <span>المستوى الثاني — نظم معلومات الأعمال</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight mb-4 title-aurora leading-tight">
+        امتحان مبادئ التسويق الشامل
+      </h1>
+      <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed mb-7">
+        اختبار تفاعلي مكون من <span class="text-cyan-300 font-bold">100 سؤال</span> بتصحيح فوري ونظام قفل ذكي للإجابة؛ بمجرد اختيارك للإجابة تظهر الإجابة الصحيحة والتفسير فورًا ولا يمكن تعديلها.
+      </p>
+
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-4 max-w-lg mx-auto mb-7">
+        <div class="bg-slate-900/60 border border-slate-700/60 rounded-2xl p-3 sm:p-4">
+          <p class="text-2xl sm:text-3xl font-black text-white font-mono">100</p>
+          <p class="text-[11px] sm:text-xs text-slate-400 mt-1">إجمالي الأسئلة</p>
+        </div>
+        <div class="bg-slate-900/60 border border-slate-700/60 rounded-2xl p-3 sm:p-4">
+          <p class="text-2xl sm:text-3xl font-black text-cyan-400 font-mono">50</p>
+          <p class="text-[11px] sm:text-xs text-slate-400 mt-1">صح أم خطأ</p>
+        </div>
+        <div class="bg-slate-900/60 border border-slate-700/60 rounded-2xl p-3 sm:p-4">
+          <p class="text-2xl sm:text-3xl font-black text-violet-400 font-mono">50</p>
+          <p class="text-[11px] sm:text-xs text-slate-400 mt-1">اختيار من متعدد</p>
+        </div>
+      </div>
+
+      <form id="startForm" onsubmit="handleStartSubmit(event)" class="max-w-md mx-auto space-y-4 text-right mb-4" novalidate>
+        <div>
+          <label for="studentNameInput" class="block text-xs font-bold text-slate-200 mb-1.5">الاسم بالكامل</label>
+          <input
+            id="studentNameInput"
+            type="text"
+            placeholder="مثال: أحمد محمد علي"
+            class="w-full rounded-xl bg-slate-950/70 border border-slate-700 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/25 px-4 py-3 text-sm text-white placeholder-slate-500 transition-all">
+        </div>
+
+        <div>
+          <label for="studentEmailInput" class="block text-xs font-bold text-slate-200 mb-1.5">
+            البريد الإلكتروني (Email) <span class="text-rose-400">*</span>
+          </label>
+          <input
+            id="studentEmailInput"
+            type="email"
+            dir="ltr"
+            required
+            placeholder="student@example.com"
+            oninput="clearEmailError()"
+            class="w-full text-right rounded-xl bg-slate-950/70 border border-slate-700 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/25 px-4 py-3 text-sm text-white placeholder-slate-500 transition-all">
+          <p id="emailErrorMsg" class="hidden mt-2 text-xs font-bold text-rose-300 bg-rose-500/10 border border-rose-500/35 rounded-lg px-3 py-2 anim-note">
+            يرجى إدخال بريد إلكتروني صحيح (مثال: name@example.com) للبدء.
+          </p>
+        </div>
+
+        <button type="submit" class="btn-aurora w-full inline-flex items-center justify-center gap-2.5 text-white font-extrabold text-base sm:text-lg px-8 py-3.5 cursor-pointer mt-2">
+          <span>ابدأ الامتحان الآن</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </form>
+
+      <p class="text-[11px] text-slate-400 mt-3">💡 تنبيه: بمجرد اختيار الإجابة يتم قفلها نهائيًا وإظهار الحل الصحيح فورًا</p>
+    </section>
+
+    <!-- شاشة الأسئلة -->
+    <section id="quizScreen" class="hidden w-full">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="sectionBadge" class="rounded-full bg-cyan-500/15 border border-cyan-400/35 text-cyan-200 font-bold px-3.5 py-1">القسم الأول: صح أم خطأ</span>
+          <span id="answeredCountBadge" class="rounded-full bg-slate-900/75 border border-slate-700/70 text-slate-300 px-3.5 py-1">تم الحل: <strong class="text-white font-mono">0</strong> / 100</span>
+        </div>
+        <button type="button" onclick="finishQuizPrompt()" class="rounded-full text-xs font-bold text-rose-300 hover:text-white border border-rose-500/35 hover:bg-rose-500/25 px-3.5 py-1 transition-all cursor-pointer">
+          إنهاء وتسليم الامتحان
+        </button>
+      </div>
+
+      <div id="questionCard" class="glass-card p-5 sm:p-8 min-h-[360px] flex flex-col justify-between overflow-hidden">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span id="questionNumberPill" class="rounded-full font-mono text-xs sm:text-sm font-bold text-cyan-200 bg-cyan-500/15 border border-cyan-400/30 px-3.5 py-1">سؤال 1 من 100</span>
+            <span id="lockStatusBadge" class="text-[11px] font-bold text-slate-400">اختر إجابة واحدة (تُقفل فورًا)</span>
+          </div>
+
+          <h2 id="questionText" class="text-lg sm:text-2xl font-extrabold text-white leading-relaxed mb-6"></h2>
+
+          <div id="optionsContainer" class="space-y-3"></div>
+
+          <div id="feedbackBox" class="hidden mt-5 p-4 rounded-2xl border text-xs sm:text-sm leading-relaxed"></div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 pt-6 mt-6 border-t border-slate-700/60">
+          <button
+            id="prevBtn"
+            type="button"
+            onclick="prevQuestion()"
+            class="inline-flex items-center gap-2 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 disabled:opacity-35 disabled:cursor-not-allowed text-white border border-slate-600/60 px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold transition-all cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+            <span>السابق</span>
+          </button>
+
+          <span class="hidden sm:inline text-[11px] text-slate-400">استخدم الأسهم للتنقل والأرقام (1–4) للاختيار</span>
+
+          <button
+            id="nextBtn"
+            type="button"
+            onclick="nextQuestion()"
+            class="btn-aurora inline-flex items-center gap-2 text-white px-5 sm:px-6 py-2.5 text-xs sm:text-sm font-bold cursor-pointer">
+            <span id="nextBtnLabel">التالي</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- شاشة النتائج -->
+    <section id="resultsScreen" class="hidden w-full space-y-6 anim-fade-pop">
+      <div class="glass-card p-6 sm:p-10 text-center">
+        <div id="resultStudentInfo" class="mb-3 space-y-1">
+          <p id="resultStudentName" class="text-sm sm:text-base font-bold text-cyan-300"></p>
+          <p id="resultStudentEmail" class="text-xs font-mono text-slate-400" dir="ltr"></p>
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-black title-aurora mb-6">نتيجة الاختبار النهائية</h2>
+
+        <div class="relative w-44 h-44 mx-auto mb-6">
+          <svg class="w-full h-full" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="52" stroke="rgba(148,163,184,0.16)" stroke-width="10" fill="none" />
+            <circle id="scoreGaugeCircle" class="gauge-ring" cx="60" cy="60" r="52" stroke="#06b6d4" stroke-width="10" stroke-linecap="round" fill="none" stroke-dasharray="326.73" stroke-dashoffset="326.73" />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span id="scorePercentText" class="text-4xl font-black text-white font-mono">0%</span>
+            <span id="scoreGradeText" class="text-xs font-bold text-cyan-300 mt-1">التقدير</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto mb-7">
+          <div class="bg-slate-900/70 border border-emerald-500/35 rounded-2xl p-3">
+            <p id="resCorrect" class="text-2xl font-black text-emerald-400 font-mono">0</p>
+            <p class="text-[11px] text-slate-400">إجابة صحيحة</p>
+          </div>
+          <div class="bg-slate-900/70 border border-rose-500/35 rounded-2xl p-3">
+            <p id="resWrong" class="text-2xl font-black text-rose-400 font-mono">0</p>
+            <p class="text-[11px] text-slate-400">إجابة خاطئة</p>
+          </div>
+          <div class="bg-slate-900/70 border border-slate-700 rounded-2xl p-3">
+            <p id="resUnanswered" class="text-2xl font-black text-slate-300 font-mono">0</p>
+            <p class="text-[11px] text-slate-400">بدون إجابة</p>
+          </div>
+          <div class="bg-slate-900/70 border border-cyan-500/30 rounded-2xl p-3">
+            <p id="resTime" class="text-lg font-black text-white font-mono mt-1" dir="ltr">00:00:00</p>
+            <p class="text-[11px] text-slate-400">الوقت المستغرق</p>
+          </div>
+        </div>
+
+        <button type="button" onclick="restartQuiz()" class="btn-aurora text-white font-bold px-7 py-3 text-sm cursor-pointer">
+          إعادة الامتحان من البداية
+        </button>
+      </div>
+
+      <div class="glass-card p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-700/60">
+          <h3 class="text-lg font-extrabold text-white">مراجعة الإجابات التفصيلية</h3>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button id="filterAllBtn" type="button" onclick="renderReview('all')" class="rounded-full bg-cyan-500 text-slate-950 text-xs font-extrabold px-4 py-1.5 cursor-pointer">عرض الكل</button>
+            <button id="filterWrongBtn" type="button" onclick="renderReview('wrong')" class="rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-bold px-4 py-1.5 cursor-pointer">الأخطاء فقط</button>
+            <button id="filterCorrectBtn" type="button" onclick="renderReview('correct')" class="rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-bold px-4 py-1.5 cursor-pointer">الصحيحة فقط</button>
+          </div>
+        </div>
+        <div id="reviewList" class="space-y-3 max-h-[600px] overflow-y-auto pl-1"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- خريطة الأسئلة -->
+  <div id="mapModal" class="hidden fixed inset-0 z-[90] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-card w-full max-w-2xl max-h-[85vh] flex flex-col p-5 sm:p-6">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-700/60">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-white">خريطة التنقل السريع (1–100)</h3>
+          <p class="text-[11px] text-slate-400">اضغط على أي رقم للانتقال المباشر للسؤال</p>
+        </div>
+        <button type="button" onclick="toggleMapModal(false)" class="w-9 h-9 rounded-xl border border-slate-700 hover:border-cyan-400 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <div id="mapGrid" class="grid grid-cols-5 sm:grid-cols-10 gap-2 overflow-y-auto pl-1 py-1"></div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-4 mt-4 border-t border-slate-700/60 text-[11px] text-slate-400">
+        <div class="flex items-center gap-3 flex-wrap">
+          <span class="flex items-center gap-1"><i class="w-3 h-3 rounded-sm inline-block bg-emerald-500/75 border border-emerald-300"></i> صحيح</span>
+          <span class="flex items-center gap-1"><i class="w-3 h-3 rounded-sm inline-block bg-rose-500/75 border border-rose-300"></i> خاطئ</span>
+          <span class="flex items-center gap-1"><i class="w-3 h-3 rounded-sm inline-block bg-slate-900 border border-slate-700"></i> لم يُحل</span>
+          <span class="flex items-center gap-1"><i class="w-3 h-3 rounded-sm inline-block border-2 border-cyan-300"></i> الحالي</span>
+        </div>
+        <button type="button" onclick="toggleMapModal(false); finishQuizPrompt();" class="text-rose-300 font-bold hover:underline cursor-pointer">إنهاء وتسليم الآن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- تأكيد التسليم -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-[95] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-card w-full max-w-md p-6 text-center">
+      <h3 class="text-lg font-extrabold text-white mb-2">تأكيد تسليم الامتحان</h3>
+      <p id="confirmText" class="text-sm text-slate-300 mb-6"></p>
+      <div class="flex items-center justify-center gap-3">
+        <button type="button" onclick="closeConfirmModal()" class="rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white px-5 py-2.5 text-sm font-bold cursor-pointer">رجوع للاستكمال</button>
+        <button type="button" onclick="confirmSubmitQuiz()" class="btn-aurora text-white px-5 py-2.5 text-sm font-bold cursor-pointer">نعم، سلّم الامتحان</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwsWu9AMphz7kM3dZYH9rM3wj3fOW8RULQCYLzlfOtXKzjHL9Jsi7ssSduVGmcg9iW1/exec';
+
+    const QUESTIONS = [
+      { id: 1, type: "tf", q: "الحاجات (Needs) هي الصورة التي تتخذها الحاجة وفقًا لثقافة الفرد وشخصيته.", options: ["صح", "خطأ"], ans: 1, note: "هذه هي الرغبات وليست الحاجات؛ فالحاجة شعور بالحرمان من شيء أساسي." },
+      { id: 2, type: "tf", q: "الطلبات (Demands) هي رغبات بشرية تدعمها القدرة والاستعداد الشرائي.", options: ["صح", "خطأ"], ans: 0 },
+      { id: 3, type: "tf", q: "التسويق مفهوم أوسع من البيع والترويج لأنه يبدأ بفهم العميل ويمتد إلى تقديم القيمة وبناء العلاقة وتحقيق الرضا.", options: ["صح", "خطأ"], ans: 0 },
+      { id: 4, type: "tf", q: "التبادل عملية لا تتطلب بالضرورة وجود طرفين أو أكثر.", options: ["صح", "خطأ"], ans: 1, note: "التبادل يتطلب وجود طرفين أو أكثر يمتلك كل منهما شيئًا ذا قيمة للآخر." },
+      { id: 5, type: "tf", q: "يقتصر مفهوم التسويق الحديث على السلع الملموسة والمنظمات الهادفة للربح فقط.", options: ["صح", "خطأ"], ans: 1, note: "يشمل الخدمات والأفكار والأفراد والمنظمات غير الهادفة للربح أيضًا." },
+      { id: 6, type: "tf", q: "مسؤولية إشباع احتياجات العميل هي مسؤولية قسم التسويق وحده داخل المنظمة.", options: ["صح", "خطأ"], ans: 1, note: "تتطلب تعاون جميع الإدارات مثل الإنتاج والتمويل والموارد البشرية وخدمة العملاء." },
+      { id: 7, type: "tf", q: "يركز التوجه بالإنتاج على زيادة حجم الإنتاج وخفض التكلفة لتلبية الطلب المتزايد.", options: ["صح", "خطأ"], ans: 0 },
+      { id: 8, type: "tf", q: "يعتمد التوجه بالمنتج على جهود البيع والترويج المكثفة لدفع المستهلك للشراء.", options: ["صح", "خطأ"], ans: 1, note: "هذا التوجه بالبيع، أما التوجه بالمنتج فيركز على الجودة والتحسين الفني." },
+      { id: 9, type: "tf", q: "التوجه بالمسؤولية الاجتماعية يسعى لتحقيق رضا العميل مع مراعاة رفاه المجتمع والاستدامة.", options: ["صح", "خطأ"], ans: 0 },
+      { id: 10, type: "tf", q: "من خصائص الخدمات عدم الملموسية وعدم القابلية للتخزين والتباين.", options: ["صح", "خطأ"], ans: 0 },
+      { id: 11, type: "tf", q: "السلع الميسرة هي التي يبذل المستهلك جهدًا كبيرًا في مقارنة جودتها وأسعارها عبر المتاجر.", options: ["صح", "خطأ"], ans: 1, note: "هذه سلع التسوق (الانتقائية)." },
+      { id: 12, type: "tf", q: "السلع الخاصة لها خصائص أو علامة مميزة تجعل المستهلك مستعدًا لبذل جهد خاص للحصول عليها.", options: ["صح", "خطأ"], ans: 0 },
+      { id: 13, type: "tf", q: "السلع غير المطلوبة (الطارئة) يشتريها المستهلك بصورة متكررة وبأقل جهد ومقارنة.", options: ["صح", "خطأ"], ans: 1, note: "هذه السلع الميسرة مثل الخبز والمياه." },
+      { id: 14, type: "tf", q: "الطلب على السلع الصناعية هو طلب مشتق من الطلب على السلع النهائية التي تدخل في إنتاجها.", options: ["صح", "خطأ"], ans: 0 },
+      { id: 15, type: "tf", q: "الفرق الجوهري بين السلع الاستهلاكية والصناعية هو أن المنشأة تشتري الصناعية لأغراض الإنتاج أو التشغيل.", options: ["صح", "خطأ"], ans: 0 },
+      { id: 16, type: "tf", q: "البيئة الداخلية للمنظمة تشمل عناصر يمكن إدارتها نسبيًا مثل الموارد المالية والبشرية والإنتاج.", options: ["صح", "خطأ"], ans: 0 },
+      { id: 17, type: "tf", q: "الموردون والوسطاء والمنافسون يعدون من عناصر البيئة الخارجية الكلية.", options: ["صح", "خطأ"], ans: 1, note: "تعد من عناصر البيئة الخارجية الجزئية." },
+      { id: 18, type: "tf", q: "العوامل الديموغرافية والاقتصادية والتكنولوجية تقع ضمن البيئة الخارجية الكلية التي لا تستطيع المنظمة التحكم فيها.", options: ["صح", "خطأ"], ans: 0 },
+      { id: 19, type: "tf", q: "كل فرصة بيئية جذابة في السوق تعد مناسبة لكل منظمة بغض النظر عن مواردها وقدراتها.", options: ["صح", "خطأ"], ans: 1, note: "يجب أن تتوافق الفرصة مع نقاط القوة والقدرات المتاحة للمنظمة." },
+      { id: 20, type: "tf", q: "التسويق المتجانس يعني تقديم عرض تسويقي واحد للسوق مع التركيز على أوجه التشابه وتجاهل الفروق.", options: ["صح", "خطأ"], ans: 0 },
+      { id: 21, type: "tf", q: "التسويق المتنوع يركز على قطاع صغير أو محدد فقط لتلبية احتياجاته المتخصصة.", options: ["صح", "خطأ"], ans: 1, note: "هذا التسويق المركز." },
+      { id: 22, type: "tf", q: "تزداد مخاطرة التسويق المركز عند دخول منافس قوي وناجح إلى المجال التخصصي نفسه.", options: ["صح", "خطأ"], ans: 0 },
+      { id: 23, type: "tf", q: "المناخ والكثافة السكانية يرتبطان بالتجزئة الديموغرافية.", options: ["صح", "خطأ"], ans: 1, note: "يرتبطان بالتجزئة الجغرافية." },
+      { id: 24, type: "tf", q: "معدل الاستخدام والولاء يرتبطان بالتجزئة السلوكية للسوق.", options: ["صح", "خطأ"], ans: 0 },
+      { id: 25, type: "tf", q: "الشخصية والدوافع ترتبطان بالتجزئة النفسية للمستهلكين.", options: ["صح", "خطأ"], ans: 0 },
+      { id: 26, type: "tf", q: "الدوافع والإدراك والتعلم والاتجاهات تعد من المؤثرات الخارجية على سلوك المستهلك.", options: ["صح", "خطأ"], ans: 1, note: "تعد من المؤثرات الداخلية." },
+      { id: 27, type: "tf", q: "الثقافة هي مجموعة القيم والمعتقدات والعادات التي يتعلمها الفرد ويكتسبها من المجتمع.", options: ["صح", "خطأ"], ans: 0 },
+      { id: 28, type: "tf", q: "الجماعات المرجعية تؤثر في اتجاهات الفرد وسلوكه الشرائي بالعضوية أو التطلع أو التأثر.", options: ["صح", "خطأ"], ans: 0 },
+      { id: 29, type: "tf", q: "أول مرحلة في قرار الشراء لدى المستهلك هي البحث عن المعلومات.", options: ["صح", "خطأ"], ans: 1, note: "أول مرحلة هي إدراك الحاجة أو المشكلة." },
+      { id: 30, type: "tf", q: "آخر مرحلة في عملية اتخاذ قرار الشراء هي السلوك ما بعد الشراء.", options: ["صح", "خطأ"], ans: 0 },
+      { id: 31, type: "tf", q: "في نموذج الصندوق الأسود، تعد المثيرات التسويقية والبيئية هي المدخلات التي تؤثر في المستهلك.", options: ["صح", "خطأ"], ans: 0 },
+      { id: 32, type: "tf", q: "السعر هو العنصر الوحيد في المزيج التسويقي التقليدي الذي يحقق إيرادًا للمنظمة.", options: ["صح", "خطأ"], ans: 0 },
+      { id: 33, type: "tf", q: "استراتيجية كشط السوق (Price Skimming) تبدأ بطرح المنتج الجديد بسعر منخفض لجذب أكبر عدد من العملاء.", options: ["صح", "خطأ"], ans: 1, note: "كشط السوق يبدأ بسعر مرتفع ثم ينخفض تدريجيًا." },
+      { id: 34, type: "tf", q: "استراتيجية اختراق السوق (Market Penetration) تناسب الأسواق الحساسة للسعر والمنافسة القوية.", options: ["صح", "خطأ"], ans: 0 },
+      { id: 35, type: "tf", q: "تسعير المنتج بـ 998 جنيهًا بدلًا من 1000 جنيه مثال على التسعير النفسي.", options: ["صح", "خطأ"], ans: 0 },
+      { id: 36, type: "tf", q: "السعر المرجعي هو السعر الذي يفرضه المورد على تاجر التجزئة فقط.", options: ["صح", "خطأ"], ans: 1, note: "هو السعر الذي يستخدمه المستهلك معيارًا للمقارنة." },
+      { id: 37, type: "tf", q: "خصم الكمية غير التراكمي يُمنح بناءً على إجمالي مشتريات العميل خلال فترة زمنية محددة.", options: ["صح", "خطأ"], ans: 1, note: "هذا خصم الكمية التراكمي، أما غير التراكمي ففي الصفقة الواحدة." },
+      { id: 38, type: "tf", q: "خصم الكمية التراكمي يهدف إلى تعزيز الولاء وتكرار الشراء وزيادة إجمالي مشتريات العميل.", options: ["صح", "خطأ"], ans: 0 },
+      { id: 39, type: "tf", q: "الخصم النقدي يُمنح للمشتري مقابل سداد قيمة الفاتورة خلال فترة زمنية قصيرة لتسريع التحصيل.", options: ["صح", "خطأ"], ans: 0 },
+      { id: 40, type: "tf", q: "الخصم الموسمي يرتبط بسرعة سداد الفاتورة وليس بتوقيت الشراء.", options: ["صح", "خطأ"], ans: 1, note: "يرتبط بتوقيت الشراء وفترات انخفاض الطلب." },
+      { id: 41, type: "tf", q: "الخصم التجاري يُمنح للوسطاء أو أعضاء قناة التوزيع مقابل قيامهم بوظائف مثل البيع والتخزين والتوزيع.", options: ["صح", "خطأ"], ans: 0 },
+      { id: 42, type: "tf", q: "الكمية الاقتصادية للطلب هي التي تحقق توازنًا بين تكاليف إصدار الطلب وتكاليف الاحتفاظ بالمخزون.", options: ["صح", "خطأ"], ans: 0 },
+      { id: 43, type: "tf", q: "التوزيع المكثف يعني منح وسيط واحد فقط حق التوزيع في منطقة معينة.", options: ["صح", "خطأ"], ans: 1, note: "هذا التوزيع الوحيد/الحصري." },
+      { id: 44, type: "tf", q: "التوزيع الانتقائي يناسب كثيرًا من سلع التسوق عبر اختيار عدد محدود نسبيًا من الوسطاء.", options: ["صح", "خطأ"], ans: 0 },
+      { id: 45, type: "tf", q: "السمسار يمتلك السلعة دائمًا ويتحمل مسؤولية حيازتها ومخاطرها.", options: ["صح", "خطأ"], ans: 1, note: "السمسار لا يمتلك السلعة عادة ولا يتحمل مسؤولية حيازتها." },
+      { id: 46, type: "tf", q: "تاجر التجزئة يبيع السلع مباشرة إلى المستهلك النهائي.", options: ["صح", "خطأ"], ans: 0 },
+      { id: 47, type: "tf", q: "نظام التسويق الأفقي هو تعاون منشأتين أو أكثر تعملان في المستوى نفسه من الإنتاج أو التوزيع.", options: ["صح", "خطأ"], ans: 0 },
+      { id: 48, type: "tf", q: "متخصص السوق (متجنب الفجوات) يسعى لمهاجمة قائد السوق مباشرة للاستحواذ على أكبر حصة.", options: ["صح", "خطأ"], ans: 1, note: "هذا متحدي السوق." },
+      { id: 49, type: "tf", q: "من طرق قائد السوق لتوسيع الطلب الكلي إيجاد استخدامات جديدة للمنتج الحالي.", options: ["صح", "خطأ"], ans: 0 },
+      { id: 50, type: "tf", q: "العملاء والمنافسون والموردون يعدون من المصادر الداخلية لأفكار المنتجات الجديدة.", options: ["صح", "خطأ"], ans: 1, note: "يعدون من المصادر الخارجية." },
+      { id: 51, type: "mcq", q: "شعور الإنسان بالحرمان من شيء أساسي مثل الطعام أو الأمن يسمى:", options: ["الرغبات", "الحاجات", "الطلبات", "التبادل"], ans: 1 },
+      { id: 52, type: "mcq", q: "رغبات بشرية تدعمها القدرة والاستعداد الشرائي تُعرف بـ:", options: ["الحاجات", "الرغبات", "الطلبات", "القيمة"], ans: 2 },
+      { id: 53, type: "mcq", q: "المرحلة التي تركز على زيادة حجم الإنتاج وخفض التكلفة لتلبية الطلب المتزايد هي:", options: ["التوجه بالمنتج", "التوجه بالبيع", "التوجه بالإنتاج", "التوجه التسويقي"], ans: 2 },
+      { id: 54, type: "mcq", q: "التركيز على الجودة والخصائص والتحسين الفني يمثل:", options: ["التوجه بالإنتاج", "التوجه بالمنتج", "التوجه بالبيع", "التوجه الاجتماعي"], ans: 1 },
+      { id: 55, type: "mcq", q: "أي مما يلي ليس من خصائص الخدمات؟", options: ["عدم الملموسية", "التباين", "القابلية للتخزين", "عدم الانفصال غالبًا"], ans: 2 },
+      { id: 56, type: "mcq", q: "السلع التي تُشترى بصورة متكررة وبأقل جهد ومقارنة مثل الخبز والمياه هي:", options: ["السلع الميسرة", "سلع التسوق", "السلع الخاصة", "السلع الصناعية"], ans: 0 },
+      { id: 57, type: "mcq", q: "السلع التي تتطلب المرور على المتاجر ومقارنة الجودة والسعر والخصائص هي:", options: ["السلع الميسرة", "سلع التسوق", "السلع الطارئة", "المواد الخام"], ans: 1 },
+      { id: 58, type: "mcq", q: "السلع التي لا يفكر المستهلك عادة في شرائها إلا عند ظرف مفاجئ تسمى:", options: ["السلع الخاصة", "سلع التسوق", "السلع غير المطلوبة (الطارئة)", "مهمات التشغيل"], ans: 2 },
+      { id: 59, type: "mcq", q: "من خصائص السلع الصناعية:", options: ["الطلب عليها مشتق", "شراؤها دائمًا فردي", "لا تحتاج مواصفات فنية", "للاستخدام الشخصي"], ans: 0 },
+      { id: 60, type: "mcq", q: "أي مما يلي يُعد من عناصر البيئة الداخلية للمنظمة؟", options: ["الموردون", "الثقافة التنظيمية", "المنافسون", "العوامل الاقتصادية"], ans: 1 },
+      { id: 61, type: "mcq", q: "العملاء والوسطاء والموردون والمنافسون والجمهور يشكلون:", options: ["البيئة الداخلية", "البيئة الخارجية الجزئية", "البيئة الخارجية الكلية", "الصندوق الأسود"], ans: 1 },
+      { id: 62, type: "mcq", q: "القوى الديموغرافية والتكنولوجية والسياسية والقانونية تُعد من:", options: ["البيئة الداخلية", "البيئة الجزئية", "البيئة الخارجية الكلية", "المزيج الترويجي"], ans: 2 },
+      { id: 63, type: "mcq", q: "تقسيم السوق الكلي إلى مجموعات من العملاء تتشابه في الاحتياجات أو الخصائص يسمى:", options: ["تجزئة السوق", "التوزيع المكثف", "كشط السوق", "التسعير النفسي"], ans: 0 },
+      { id: 64, type: "mcq", q: "استهداف عدة قطاعات وتقديم مزيج تسويقي مناسب لكل قطاع هو:", options: ["التسويق المتجانس", "التسويق المتنوع", "التسويق المركز", "التوزيع الوحيد"], ans: 1 },
+      { id: 65, type: "mcq", q: "التركيز على قطاع صغير أو محدد وتلبية احتياجاته المتخصصة يُسمى:", options: ["التسويق المتجانس", "التسويق المتنوع", "التسويق المركز", "التسويق الأفقي"], ans: 2 },
+      { id: 66, type: "mcq", q: "السن والنوع والدخل والمهنة ومستوى التعليم من أسس التجزئة:", options: ["الجغرافية", "الديموغرافية", "النفسية", "السلوكية"], ans: 1 },
+      { id: 67, type: "mcq", q: "المناخ والكثافة السكانية من أسس التجزئة:", options: ["الديموغرافية", "الجغرافية", "النفسية", "السلوكية"], ans: 1 },
+      { id: 68, type: "mcq", q: "معدل الاستخدام والولاء للمنتج يرتبطان بالتجزئة:", options: ["الديموغرافية", "الجغرافية", "النفسية", "السلوكية"], ans: 3 },
+      { id: 69, type: "mcq", q: "أي مما يلي يُعد من المؤثرات الداخلية على سلوك المستهلك؟", options: ["الثقافة", "الطبقة الاجتماعية", "الإدراك والانتباه", "الجماعات المرجعية"], ans: 2 },
+      { id: 70, type: "mcq", q: "أي مما يلي يُعد من المؤثرات الخارجية على سلوك المستهلك؟", options: ["الدوافع", "التعلم", "الشخصية", "الجماعات المرجعية وقادة الرأي"], ans: 3 },
+      { id: 71, type: "mcq", q: "المرحلة الثالثة في عملية اتخاذ قرار الشراء لدى المستهلك هي:", options: ["إدراك الحاجة", "البحث عن المعلومات", "تقييم البدائل", "قرار الشراء"], ans: 2 },
+      { id: 72, type: "mcq", q: "في نموذج الصندوق الأسود، اختيار العلامة التجارية والمتجر وتوقيت الشراء يمثل:", options: ["المثيرات", "الصندوق الأسود", "الاستجابات", "الفرص البيئية"], ans: 2 },
+      { id: 73, type: "mcq", q: "العنصر الذي يحقق إيرادًا للمنظمة في المزيج التسويقي التقليدي (4Ps) هو:", options: ["المنتج", "السعر", "التوزيع", "الترويج"], ans: 1 },
+      { id: 74, type: "mcq", q: "طرح المنتج الجديد بسعر مرتفع في البداية ثم تخفيضه تدريجيًا يُعرف بـ:", options: ["اختراق السوق", "كشط السوق", "التسعير النفسي", "الخصم التجاري"], ans: 1 },
+      { id: 75, type: "mcq", q: "طرح المنتج بسعر منخفض نسبيًا لجذب عدد كبير من العملاء بسرعة وبناء حصة سوقية كبيرة هو:", options: ["كشط السوق", "اختراق السوق", "السعر المرجعي", "الخصم الموسمي"], ans: 1 },
+      { id: 76, type: "mcq", q: "تحديد السعر بـ 998 جنيهًا بدلًا من 1000 جنيه يُسمى:", options: ["السعر المرجعي", "الخصم النقدي", "التسعير النفسي", "كشط السوق"], ans: 2 },
+      { id: 77, type: "mcq", q: "السعر الذي يستخدمه المستهلك معيارًا للمقارنة (سعر سابق أو متوقع أو لدى المنافس) هو:", options: ["السعر المرجعي", "التسعير النفسي", "الخصم التجاري", "سعر الكشط"], ans: 0 },
+      { id: 78, type: "mcq", q: "خصم يُمنح عند شراء كمية كبيرة في عملية شراء واحدة لتشجيع زيادة حجم الطلب الحالي:", options: ["خصم كمية تراكمي", "خصم كمية غير تراكمي", "خصم نقدي", "خصم موسمي"], ans: 1 },
+      { id: 79, type: "mcq", q: "خصم يُمنح بناءً على إجمالي الكميات المشتراة خلال فترة محددة لتعزيز الولاء:", options: ["خصم كمية غير تراكمي", "خصم كمية تراكمي", "خصم تجاري", "خصم نقدي"], ans: 1 },
+      { id: 80, type: "mcq", q: "تخفيض يُمنح مقابل سداد الفاتورة خلال فترة قصيرة لتحسين التدفقات النقدية:", options: ["الخصم الموسمي", "الخصم التجاري", "الخصم النقدي", "خصم الكمية"], ans: 2 },
+      { id: 81, type: "mcq", q: "تخفيض يُمنح لتشجيع الشراء خلال الفترات التي ينخفض فيها الطلب أو خارج موسم الذروة:", options: ["الخصم الموسمي", "الخصم النقدي", "الخصم التجاري", "خصم الكمية"], ans: 0 },
+      { id: 82, type: "mcq", q: "تخفيض يُمنح للوسطاء أو أعضاء قناة التوزيع مقابل قيامهم بوظائف البيع والتخزين والتوزيع:", options: ["الخصم النقدي", "الخصم الموسمي", "الخصم التجاري", "السعر المرجعي"], ans: 2 },
+      { id: 83, type: "mcq", q: "مستوى المخزون الذي عنده يجب إصدار أمر شراء جديد قبل نفاد المخزون الحالي هو:", options: ["الكمية الاقتصادية للطلب", "مستوى إعادة الطلب", "معدل دوران المخزون", "التوزيع المكثف"], ans: 1 },
+      { id: 84, type: "mcq", q: "مؤشر يوضح عدد مرات بيع أو استخدام المخزون واستبداله خلال فترة معينة:", options: ["مستوى إعادة الطلب", "الكمية الاقتصادية", "معدل دوران المخزون", "الخصم التجاري"], ans: 2 },
+      { id: 85, type: "mcq", q: "إتاحة المنتج في أكبر عدد ممكن من المتاجر والمنافذ (يناسب السلع الميسرة) هو:", options: ["التوزيع المكثف", "التوزيع الانتقائي", "التوزيع الوحيد", "التوزيع الصناعي"], ans: 0 },
+      { id: 86, type: "mcq", q: "منح وسيط واحد أو عدد محدود جدًا حق التوزيع في منطقة معينة يُعرف بـ:", options: ["التوزيع المكثف", "التوزيع الانتقائي", "التوزيع الوحيد/الحصري", "السمسار"], ans: 2 },
+      { id: 87, type: "mcq", q: "وسيط يقرب وجهات النظر بين البائع والمشتري مقابل عمولة ولا يمتلك السلعة عادة:", options: ["تاجر الجملة", "تاجر التجزئة", "السمسار", "الموزع الصناعي"], ans: 2 },
+      { id: 88, type: "mcq", q: "يشتري السلع ويعيد بيعها لتجار التجزئة أو المنشآت ويتحمل ملكية المخزون:", options: ["السمسار", "تاجر الجملة", "المستهلك النهائي", "قادة الرأي"], ans: 1 },
+      { id: 89, type: "mcq", q: "يبيع السلع مباشرة إلى المستهلك النهائي:", options: ["تاجر الجملة", "تاجر التجزئة", "الموزع الصناعي", "السمسار"], ans: 1 },
+      { id: 90, type: "mcq", q: "منشأة واحدة تمتلك أكثر من مستوى من مستويات التوزيع يُسمى النظام الرأسي:", options: ["التعاقدي", "المملوك", "الأفقي", "المتنوع"], ans: 1 },
+      { id: 91, type: "mcq", q: "منشآت مستقلة تنسق أعمالها عبر اتفاقيات تعاقدية ضمن القناة الواحدة:", options: ["الرأسي المملوك", "الرأسي التعاقدي", "الأفقي", "المتجانس"], ans: 1 },
+      { id: 92, type: "mcq", q: "المنظمة التي تمتلك أكبر حصة سوقية وتسعى لتوسيع السوق والدفاع عن حصتها هي:", options: ["قائد السوق", "متحدي السوق", "تابع السوق", "متخصص الفجوات"], ans: 0 },
+      { id: 93, type: "mcq", q: "المنظمة التي تسعى بقوة لزيادة حصتها وقد تهاجم القائد أو المنافسين هي:", options: ["قائد السوق", "متحدي السوق", "تابع السوق", "المتخصص"], ans: 1 },
+      { id: 94, type: "mcq", q: "المنظمة التي تفضل المحافظة على موقعها ومجاراة القائد بدلًا من المواجهة المباشرة:", options: ["قائد السوق", "متحدي السوق", "تابع السوق", "المتخصص"], ans: 2 },
+      { id: 95, type: "mcq", q: "أي مما يلي ليس من طرق قائد السوق لتوسيع الطلب الكلي؟", options: ["جذب مستخدمين جدد", "إيجاد استخدامات جديدة", "زيادة معدل الاستخدام", "الانسحاب من السوق"], ans: 3 },
+      { id: 96, type: "mcq", q: "المرحلة التي يتم فيها استبعاد الأفكار غير الملائمة في تطوير المنتج الجديد هي:", options: ["توليد الأفكار", "تقييم وغربلة الأفكار", "دراسة الجدوى", "اختبار السوق"], ans: 1 },
+      { id: 97, type: "mcq", q: "المرحلة التي يتم فيها تقدير السوق والتكاليف والإيرادات والربحية والمخاطر هي:", options: ["توليد الأفكار", "غربلة الأفكار", "دراسة الجدوى الاقتصادية", "التقديم التجاري"], ans: 2 },
+      { id: 98, type: "mcq", q: "آخر مرحلة في تطوير المنتج الجديد هي:", options: ["تصميم المنتج", "اختبار المنتج/السوق", "التقديم/التسويق التجاري", "غربلة الأفكار"], ans: 2 },
+      { id: 99, type: "mcq", q: "أي مما يلي يُعد من المصادر الداخلية لأفكار المنتجات الجديدة؟", options: ["العملاء", "المنافسون", "العاملون وقوة البيع", "الموردون"], ans: 2 },
+      { id: 100, type: "mcq", q: "أي مما يلي يُعد من المصادر الخارجية لأفكار المنتجات الجديدة؟", options: ["البحث والتطوير", "الإدارة والإنتاج", "خدمة العملاء", "المنافسون وتحليل منتجاتهم"], ans: 3 }
+    ];
+
+    let currentIndex = 0;
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    let studentName = '';
+    let studentEmail = '';
+    let elapsedSeconds = 0;
+    let timerInterval = null;
+    let quizActive = false;
+    let submissionSent = false;
+    let lastSubmissionPayload = null;
+
+    const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    function clearEmailError() {
+      document.getElementById('emailErrorMsg').classList.add('hidden');
+      document.getElementById('studentEmailInput').classList.remove('border-rose-500');
+    }
+
+    function handleStartSubmit(e) {
+      e.preventDefault();
+      const emailInput = document.getElementById('studentEmailInput');
+      const errorMsg = document.getElementById('emailErrorMsg');
+      const nameVal = document.getElementById('studentNameInput').value.trim();
+      const emailVal = emailInput.value.trim();
+
+      if (!EMAIL_REGEX.test(emailVal)) {
+        errorMsg.classList.remove('hidden');
+        emailInput.classList.add('border-rose-500');
+        emailInput.focus();
+        const form = document.getElementById('startForm');
+        form.classList.remove('anim-shake');
+        void form.offsetWidth;
+        form.classList.add('anim-shake');
+        return;
+      }
+
+      studentName = nameVal;
+      studentEmail = emailVal;
+      startQuiz();
+    }
+
+    function formatTime(sec) {
+      const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      elapsedSeconds = 0;
+      document.getElementById('elapsedTimer').textContent = '00:00:00';
+      timerInterval = setInterval(() => {
+        elapsedSeconds++;
+        document.getElementById('elapsedTimer').textContent = formatTime(elapsedSeconds);
+      }, 1000);
+    }
+
+    function updateLiveStats() {
+      let c = 0, w = 0;
+      QUESTIONS.forEach((q, idx) => {
+        if (userAnswers[idx] !== null) {
+          if (userAnswers[idx] === q.ans) c++;
+          else w++;
+        }
+      });
+      document.getElementById('liveCorrectCount').textContent = c;
+      document.getElementById('liveWrongCount').textContent = w;
+      const answered = c + w;
+      document.getElementById('answeredCountBadge').innerHTML = `تم الحل: <strong class="text-white font-mono">${answered}</strong> / 100`;
+    }
+
+    function startQuiz() {
+      quizActive = true;
+      currentIndex = 0;
+      userAnswers = new Array(QUESTIONS.length).fill(null);
+      submissionSent = false;
+      lastSubmissionPayload = null;
+
+      document.getElementById('startScreen').classList.add('hidden');
+      document.getElementById('resultsScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.remove('hidden');
+
+      document.getElementById('liveScoreWrap').classList.remove('hidden');
+      document.getElementById('liveScoreWrap').classList.add('flex');
+      document.getElementById('openMapBtn').classList.remove('hidden');
+      document.getElementById('openMapBtn').classList.add('inline-flex');
+      document.getElementById('statusText').textContent = 'الامتحان نشط الآن';
+
+      updateLiveStats();
+      startTimer();
+      renderQuestion('next', true);
+    }
+
+    function renderQuestion(direction = 'next', animateSlide = true, justAnswered = false) {
+      const q = QUESTIONS[currentIndex];
+      const card = document.getElementById('questionCard');
+      const chosen = userAnswers[currentIndex];
+      const isLocked = chosen !== null;
+
+      if (animateSlide) {
+        card.classList.remove('anim-slide-next', 'anim-slide-prev');
+        void card.offsetWidth;
+        card.classList.add(direction === 'prev' ? 'anim-slide-prev' : 'anim-slide-next');
+      }
+
+      card.classList.remove('anim-shake', 'anim-pulse-ok');
+      if (justAnswered && isLocked) {
+        void card.offsetWidth;
+        card.classList.add(chosen === q.ans ? 'anim-pulse-ok' : 'anim-shake');
+      }
+
+      document.getElementById('questionNumberPill').textContent = `سؤال ${q.id} من ${QUESTIONS.length}`;
+      document.getElementById('sectionBadge').textContent = q.type === 'tf'
+        ? 'القسم الأول: صح أم خطأ (1–50)'
+        : 'القسم الثاني: اختيار من متعدد (51–100)';
+      document.getElementById('lockStatusBadge').textContent = isLocked
+        ? '🔒 تم قفل الإجابة'
+        : 'اختر إجابة واحدة (تُقفل فورًا)';
+      document.getElementById('lockStatusBadge').className = isLocked
+        ? 'text-[11px] font-bold text-amber-300'
+        : 'text-[11px] font-bold text-slate-400';
+
+      document.getElementById('topProgressBar').style.width = `${((currentIndex + 1) / QUESTIONS.length) * 100}%`;
+      document.getElementById('questionText').textContent = q.q;
+
+      const container = document.getElementById('optionsContainer');
+      container.innerHTML = '';
+      const labels = q.type === 'tf' ? ['✓', '✕'] : ['أ', 'ب', 'ج', 'د'];
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isLocked;
+
+        let cls = 'option-btn w-full text-right flex items-center gap-3.5 px-4 sm:px-5 py-3.5 sm:py-4 text-sm sm:text-base font-bold text-slate-100 ';
+        let badgeHtml = labels[idx];
+        let badgeCls = 'border-cyan-400/35 bg-slate-900/70 text-cyan-300';
+
+        if (!isLocked) {
+          cls += 'cursor-pointer';
+        } else {
+          if (idx === q.ans) {
+            cls += 'opt-correct';
+            badgeHtml = '✓';
+            badgeCls = 'border-emerald-400 bg-emerald-500/25 text-emerald-300';
+          } else if (idx === chosen) {
+            cls += 'opt-wrong';
+            badgeHtml = '✗';
+            badgeCls = 'border-rose-400 bg-rose-500/25 text-rose-300';
+          } else {
+            cls += 'opt-dim';
+          }
+        }
+
+        btn.className = cls;
+        if (!isLocked) btn.onclick = () => selectOption(idx);
+
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-lg shrink-0 flex items-center justify-center border font-bold text-sm ${badgeCls}">${badgeHtml}</span>
+          <span class="flex-1 leading-snug">${optText}</span>
+        `;
+        container.appendChild(btn);
+      });
+
+      const fb = document.getElementById('feedbackBox');
+      if (isLocked) {
+        fb.classList.remove('hidden');
+        if (chosen === q.ans) {
+          fb.className = 'mt-5 p-4 rounded-2xl border border-emerald-500/45 bg-emerald-500/10 text-emerald-200 text-xs sm:text-sm font-bold leading-relaxed anim-note';
+          fb.innerHTML = `✓ إجابة صحيحة! أحسنت.${q.note ? `<div class="mt-1 text-emerald-100/90 font-medium">${q.note}</div>` : ''}`;
+        } else {
+          fb.className = 'mt-5 p-4 rounded-2xl border border-rose-500/45 bg-rose-500/10 text-rose-200 text-xs sm:text-sm font-bold leading-relaxed anim-note';
+          fb.innerHTML = `✗ إجابة خاطئة. الإجابة الصحيحة هي: <span class="text-emerald-300 underline decoration-emerald-400/60 underline-offset-4">${q.options[q.ans]}</span>${q.note ? `<div class="mt-1 text-slate-200 font-medium">${q.note}</div>` : ''}`;
+        }
+      } else {
+        fb.classList.add('hidden');
+      }
+
+      document.getElementById('prevBtn').disabled = currentIndex === 0;
+      document.getElementById('nextBtnLabel').textContent = currentIndex === QUESTIONS.length - 1 ? 'إنهاء وتسليم' : 'التالي';
+    }
+
+    function selectOption(idx) {
+      if (userAnswers[currentIndex] !== null) return;
+      userAnswers[currentIndex] = idx;
+      updateLiveStats();
+      renderQuestion('next', false, true);
+    }
+
+    function nextQuestion() {
+      if (currentIndex < QUESTIONS.length - 1) {
+        currentIndex++;
+        renderQuestion('next', true);
+      } else {
+        finishQuizPrompt();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion('prev', true);
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      const dir = idx < currentIndex ? 'prev' : 'next';
+      currentIndex = idx;
+      toggleMapModal(false);
+      renderQuestion(dir, true);
+    }
+
+    function toggleMapModal(show) {
+      const modal = document.getElementById('mapModal');
+      if (show) {
+        const grid = document.getElementById('mapGrid');
+        grid.innerHTML = '';
+        QUESTIONS.forEach((q, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          let cls = 'h-9 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer ';
+          const ans = userAnswers[idx];
+          if (ans === null) {
+            cls += 'bg-slate-900/90 border border-slate-700 text-slate-300 hover:border-cyan-400 ';
+          } else if (ans === q.ans) {
+            cls += 'bg-emerald-500/75 border border-emerald-300 text-white hover:bg-emerald-500 ';
+          } else {
+            cls += 'bg-rose-500/75 border border-rose-300 text-white hover:bg-rose-500 ';
+          }
+          if (idx === currentIndex) cls += 'ring-2 ring-cyan-300 ring-offset-1 ring-offset-slate-950 ';
+          btn.className = cls;
+          btn.textContent = q.id;
+          btn.onclick = () => jumpToQuestion(idx);
+          grid.appendChild(btn);
+        });
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function finishQuizPrompt() {
+      const unanswered = userAnswers.filter(v => v === null).length;
+      const msg = unanswered > 0
+        ? `لديك ${unanswered} سؤالًا بدون إجابة من أصل 100. هل تريد تسليم الامتحان الآن؟`
+        : 'ممتاز! لقد أجبت على جميع الأسئلة (100/100). هل تريد عرض النتيجة النهائية؟';
+      document.getElementById('confirmText').textContent = msg;
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirmModal').classList.add('hidden');
+    }
+
+    function buildSubmissionPayload() {
+      let correct = 0, wrong = 0, unanswered = 0;
+      const answersDetail = QUESTIONS.map((q, idx) => {
+        const chosen = userAnswers[idx];
+        const isCorrect = chosen === q.ans;
+        if (chosen === null) unanswered++;
+        else if (isCorrect) correct++;
+        else wrong++;
+
+        return {
+          id: q.id,
+          type: q.type,
+          chosenIndex: chosen,
+          chosenText: chosen === null ? null : q.options[chosen],
+          correctIndex: q.ans,
+          correctText: q.options[q.ans],
+          isCorrect
+        };
+      });
+
+      const scorePercent = Math.round((correct / QUESTIONS.length) * 100);
+      let grade = 'يحتاج مراجعة';
+      if (scorePercent >= 90) grade = 'ممتاز';
+      else if (scorePercent >= 80) grade = 'جيد جدًا';
+      else if (scorePercent >= 65) grade = 'جيد';
+      else if (scorePercent >= 50) grade = 'مقبول';
+
+      return {
+        submittedAt: new Date().toISOString(),
+        examTitle: document.title,
+        studentName: studentName || 'غير مسجل',
+        studentEmail,
+        totalQuestions: QUESTIONS.length,
+        correct,
+        wrong,
+        unanswered,
+        scorePercent,
+        grade,
+        elapsedSeconds,
+        elapsedFormatted: formatTime(elapsedSeconds),
+        answers: answersDetail
+      };
+    }
+
+    function setSubmissionStatus(state, message) {
+      let el = document.getElementById('submitStatusBadge');
+      if (!el) {
+        const resultsCard = document.querySelector('#resultsScreen .glass-card');
+        if (!resultsCard) return;
+        el = document.createElement('div');
+        el.id = 'submitStatusBadge';
+        const restartBtn = resultsCard.querySelector('button[onclick="restartQuiz()"]');
+        if (restartBtn) restartBtn.before(el);
+        else resultsCard.appendChild(el);
+      }
+
+      const styles = {
+        sending: 'bg-cyan-500/15 border-cyan-400/40 text-cyan-200',
+        success: 'bg-emerald-500/15 border-emerald-400/40 text-emerald-200',
+        error: 'bg-rose-500/15 border-rose-400/40 text-rose-200'
+      };
+      el.className = `mb-4 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold border ${styles[state] || styles.sending}`;
+      el.textContent = message;
+    }
+
+    async function submitExamToGoogleScript(forceRetry = false) {
+      if (submissionSent && !forceRetry) return;
+      const payload = lastSubmissionPayload || buildSubmissionPayload();
+      lastSubmissionPayload = payload;
+      setSubmissionStatus('sending', '⏳ جاري إرسال النتيجة إلى حسابك...');
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        submissionSent = true;
+        setSubmissionStatus('success', '✓ تم إرسال النتيجة وتسجيلها بنجاح');
+      } catch (err) {
+        setSubmissionStatus('error', '✗ تعذر الإرسال تلقائيًا — تحقق من الاتصال بالإنترنت');
+      }
+    }
+
+    function confirmSubmitQuiz() {
+      closeConfirmModal();
+      clearInterval(timerInterval);
+      quizActive = false;
+      lastSubmissionPayload = buildSubmissionPayload();
+      showResults();
+      submitExamToGoogleScript();
+    }
+
+    function showResults() {
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultsScreen').classList.remove('hidden');
+      document.getElementById('openMapBtn').classList.add('hidden');
+      document.getElementById('openMapBtn').classList.remove('inline-flex');
+      document.getElementById('statusText').textContent = 'اكتمل الامتحان';
+      document.getElementById('topProgressBar').style.width = '100%';
+
+      let correct = 0, wrong = 0, unanswered = 0;
+      QUESTIONS.forEach((q, idx) => {
+        if (userAnswers[idx] === null) unanswered++;
+        else if (userAnswers[idx] === q.ans) correct++;
+        else wrong++;
+      });
+
+      const pct = Math.round((correct / QUESTIONS.length) * 100);
+      document.getElementById('resultStudentName').textContent = studentName ? `الطالب: ${studentName}` : 'الطالب';
+      document.getElementById('resultStudentEmail').textContent = studentEmail;
+      document.getElementById('resCorrect').textContent = correct;
+      document.getElementById('resWrong').textContent = wrong;
+      document.getElementById('resUnanswered').textContent = unanswered;
+      document.getElementById('resTime').textContent = formatTime(elapsedSeconds);
+      document.getElementById('scorePercentText').textContent = `${pct}%`;
+
+      let grade = 'يحتاج مراجعة';
+      if (pct >= 90) grade = 'ممتاز';
+      else if (pct >= 80) grade = 'جيد جدًا';
+      else if (pct >= 65) grade = 'جيد';
+      else if (pct >= 50) grade = 'مقبول';
+      document.getElementById('scoreGradeText').textContent = `التقدير: ${grade}`;
+
+      const circle = document.getElementById('scoreGaugeCircle');
+      const circumference = 326.73;
+      const offset = circumference - (pct / 100) * circumference;
+      circle.style.stroke = pct >= 50 ? '#10b981' : '#f43f5e';
+      setTimeout(() => { circle.style.strokeDashoffset = offset; }, 120);
+
+      renderReview('all');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderReview(filter) {
+      const list = document.getElementById('reviewList');
+      const activeCls = 'rounded-full bg-cyan-500 text-slate-950 text-xs font-extrabold px-4 py-1.5 cursor-pointer';
+      const idleCls = 'rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-bold px-4 py-1.5 cursor-pointer';
+
+      document.getElementById('filterAllBtn').className = filter === 'all' ? activeCls : idleCls;
+      document.getElementById('filterWrongBtn').className = filter === 'wrong' ? activeCls : idleCls;
+      document.getElementById('filterCorrectBtn').className = filter === 'correct' ? activeCls : idleCls;
+
+      list.innerHTML = '';
+      let shown = 0;
+
+      QUESTIONS.forEach((q, idx) => {
+        const userAns = userAnswers[idx];
+        const isCorrect = userAns === q.ans;
+        if (filter === 'wrong' && isCorrect) return;
+        if (filter === 'correct' && !isCorrect) return;
+        shown++;
+
+        const item = document.createElement('div');
+        item.className = `p-4 rounded-2xl border bg-slate-900/65 ${isCorrect ? 'border-emerald-500/35' : 'border-rose-500/35'}`;
+        item.innerHTML = `
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <p class="text-xs sm:text-sm font-bold text-white leading-relaxed"><span class="font-mono text-cyan-300 ml-1">#${q.id}</span> ${q.q}</p>
+            <span class="shrink-0 rounded-full text-[10px] font-bold px-2.5 py-0.5 ${isCorrect ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/40' : 'bg-rose-500/15 text-rose-300 border border-rose-500/40'}">
+              ${isCorrect ? 'صحيح' : (userAns === null ? 'لم يُحل' : 'خطأ')}
+            </span>
+          </div>
+          <div class="text-xs space-y-1 text-slate-300">
+            <p>إجابتك: <span class="${isCorrect ? 'text-emerald-400 font-bold' : 'text-rose-400 font-bold'}">${userAns === null ? '—' : q.options[userAns]}</span></p>
+            ${!isCorrect ? `<p>الإجابة الصحيحة: <span class="text-emerald-400 font-bold">${q.options[q.ans]}</span>${q.note ? ` <span class="text-slate-400">(${q.note})</span>` : ''}</p>` : ''}
+          </div>
+        `;
+        list.appendChild(item);
+      });
+
+      if (shown === 0) {
+        list.innerHTML = '<p class="text-center text-slate-300 font-bold py-6">لا توجد عناصر مطابقة لهذا الفلتر.</p>';
+      }
+    }
+
+    function restartQuiz() {
+      document.getElementById('statusText').textContent = 'بوابة الاختبار جاهزة';
+      document.getElementById('resultsScreen').classList.add('hidden');
+      document.getElementById('startScreen').classList.remove('hidden');
+      document.getElementById('liveScoreWrap').classList.add('hidden');
+      document.getElementById('liveScoreWrap').classList.remove('flex');
+      document.getElementById('topProgressBar').style.width = '0%';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (!quizActive) return;
+      if (e.target.tagName === 'INPUT') return;
+
+      if (e.key === 'ArrowLeft') nextQuestion();
+      else if (e.key === 'ArrowRight') prevQuestion();
+      else if (['1', '2', '3', '4'].includes(e.key)) {
+        const idx = parseInt(e.key, 10) - 1;
+        if (idx < QUESTIONS[currentIndex].options.length && userAnswers[currentIndex] === null) {
+          selectOption(idx);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
